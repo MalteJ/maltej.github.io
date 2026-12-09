@@ -1,0 +1,53 @@
+# Mirrors Thatch's plugin index from its new home to its old address, for
+# the Thatch releases that read it there (README.md), and deploys Pages.
+# The index is committed when it changes, which also keeps the schedule
+# from being switched off for want of activity.
+
+name: Mirror
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch the index
+        run: |
+          set -eu
+          if curl -fsS --max-redirs 0 --max-time 30 https://thatch2000.github.io/thatch-plugins/index.json -o /tmp/index.json \
+             && jq -e '.schema == 1 and (.plugins | type == "array") and (.plugins | length > 0)' /tmp/index.json >/dev/null; then
+            cp /tmp/index.json thatch-plugins/index.json
+          else
+            echo "::warning::the index could not be read; the mirror keeps its copy"
+          fi
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -qam 'Mirror the plugin index'
+            git push
+          fi
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5

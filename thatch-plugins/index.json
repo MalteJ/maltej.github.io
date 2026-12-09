@@ -1,0 +1,988 @@
+{
+  "schema": 1,
+  "generated": "2026-12-08T22:30:43.827Z",
+  "signed": false,
+  "plugins": [
+    {
+      "id": "maltej.feos",
+      "name": "FeOS",
+      "publisher": {
+        "id": "maltej",
+        "name": "Malte Janduda",
+        "github": "MalteJ",
+        "keys": []
+      },
+      "description": "FeOS sandboxes as FeOS means them, in a perspective of their own: an overview per namespace, sandboxes, templates, agents, credentials and nodes; idle times and each sandbox's life on a timeline; guided flows to set up a namespace for sandboxes and to run a sandbox from a template.",
+      "repository": "https://github.com/MalteJ/thatch-plugin-feos",
+      "license": "Apache-2.0",
+      "activation": {
+        "apiGroups": [
+          "sandbox.feos.neonephos.org",
+          "sandbox.gardener.cloud"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "url": "https://github.com/MalteJ/thatch-plugin-feos/releases/download/v0.2.0/maltej.feos-0.2.0.thatch",
+          "sha256": "3ce4c3baed7825189e8f1b9a1f7e509b56ed042a3fca9bb07bfb17d77db6c250",
+          "engines": {
+            "thatch": ">=0.1.2"
+          },
+          "permissions": {
+            "kube": [
+              {
+                "group": "sandbox.feos.neonephos.org",
+                "resources": [
+                  "sandboxes"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "patch",
+                  "delete"
+                ]
+              },
+              {
+                "group": "sandbox.feos.neonephos.org",
+                "resources": [
+                  "sandboxtemplates",
+                  "sandboxnodes",
+                  "httpcredentials"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "sandbox.gardener.cloud",
+                "resources": [
+                  "*"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "events"
+                ],
+                "verbs": [
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "secrets"
+                ],
+                "verbs": [
+                  "list",
+                  "watch"
+                ],
+                "metadataOnly": true
+              },
+              {
+                "group": "",
+                "resources": [
+                  "namespaces",
+                  "serviceaccounts"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create"
+                ]
+              },
+              {
+                "group": "rbac.authorization.k8s.io",
+                "resources": [
+                  "rolebindings"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "version": "0.3.0",
+          "url": "https://github.com/MalteJ/thatch-plugin-feos/releases/download/v0.3.0/maltej.feos-0.3.0.thatch",
+          "sha256": "88823b2f756729cc48a51c58d877806a8ae6dc68b1345311fc7bc714028c4b31",
+          "engines": {
+            "thatch": ">=0.3.0"
+          },
+          "permissions": {
+            "kube": [
+              {
+                "group": "sandbox.feos.neonephos.org",
+                "resources": [
+                  "sandboxes"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "patch",
+                  "delete"
+                ]
+              },
+              {
+                "group": "sandbox.feos.neonephos.org",
+                "resources": [
+                  "sandboxtemplates",
+                  "sandboxnodes",
+                  "httpcredentials"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "sandbox.gardener.cloud",
+                "resources": [
+                  "*"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "events"
+                ],
+                "verbs": [
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "secrets"
+                ],
+                "verbs": [
+                  "list",
+                  "watch"
+                ],
+                "metadataOnly": true
+              },
+              {
+                "group": "",
+                "resources": [
+                  "namespaces",
+                  "serviceaccounts"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create"
+                ]
+              },
+              {
+                "group": "rbac.authorization.k8s.io",
+                "resources": [
+                  "rolebindings"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "serviceaccounts/token"
+                ],
+                "verbs": [
+                  "create"
+                ]
+              }
+            ],
+            "serviceAccountTokens": [
+              {
+                "audiences": [],
+                "maxSeconds": 7776000,
+                "why": "a kubeconfig for an agent, at the end of Set up a namespace for sandboxes"
+              }
+            ]
+          }
+        },
+        {
+          "version": "0.3.1",
+          "url": "https://github.com/MalteJ/thatch-plugin-feos/releases/download/v0.3.1/maltej.feos-0.3.1.thatch",
+          "sha256": "cca99c312bdbab501110815fa84524894708024efcf3e830071f8eccc4b83d46",
+          "engines": {
+            "thatch": ">=0.3.0"
+          },
+          "permissions": {
+            "kube": [
+              {
+                "group": "sandbox.feos.neonephos.org",
+                "resources": [
+                  "sandboxes"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "patch",
+                  "delete"
+                ]
+              },
+              {
+                "group": "sandbox.feos.neonephos.org",
+                "resources": [
+                  "sandboxtemplates",
+                  "sandboxnodes",
+                  "httpcredentials"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "sandbox.gardener.cloud",
+                "resources": [
+                  "*"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "events"
+                ],
+                "verbs": [
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "secrets"
+                ],
+                "verbs": [
+                  "list",
+                  "watch"
+                ],
+                "metadataOnly": true
+              },
+              {
+                "group": "",
+                "resources": [
+                  "namespaces",
+                  "serviceaccounts"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create"
+                ]
+              },
+              {
+                "group": "rbac.authorization.k8s.io",
+                "resources": [
+                  "rolebindings"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "serviceaccounts/token"
+                ],
+                "verbs": [
+                  "create"
+                ]
+              }
+            ],
+            "serviceAccountTokens": [
+              {
+                "audiences": [],
+                "maxSeconds": 7776000,
+                "why": "a kubeconfig for an agent, at the end of Set up a namespace for sandboxes"
+              }
+            ]
+          },
+          "skills": [
+            {
+              "id": "feos",
+              "path": "skills/feos"
+            }
+          ]
+        }
+      ],
+      "suggestion": "This cluster runs FeOS sandboxes. The FeOS plugin knows them — install it?"
+    },
+    {
+      "id": "maltej.gardener",
+      "name": "Gardener",
+      "publisher": {
+        "id": "maltej",
+        "name": "Malte Janduda",
+        "github": "MalteJ",
+        "keys": []
+      },
+      "description": "Gardener as Gardener means it: projects and their shoots by state, with what needs attention; a shoot's health, last operation, workers, maintenance, hibernation, extensions and networking; open a shoot in Thatch as a viewer or admin; guided actions to hibernate, wake up, reconcile, retry, rotate credentials, change the maintenance window, update Kubernetes and delete; flows to create and to upgrade a cluster.",
+      "repository": "https://github.com/MalteJ/thatch-plugin-gardener",
+      "license": "Apache-2.0",
+      "activation": {
+        "apiGroups": [
+          "core.gardener.cloud",
+          "security.gardener.cloud"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "url": "https://github.com/MalteJ/thatch-plugin-gardener/releases/download/v0.1.0/maltej.gardener-0.1.0.thatch",
+          "sha256": "c1e121febdff8e29c172cb108cc30955b1b40fb62e1e23d2dc99ec3e871a69c4",
+          "engines": {
+            "thatch": ">=0.4.0"
+          },
+          "permissions": {
+            "kube": [
+              {
+                "group": "core.gardener.cloud",
+                "resources": [
+                  "shoots"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "patch",
+                  "delete"
+                ]
+              },
+              {
+                "group": "core.gardener.cloud",
+                "resources": [
+                  "shoots/viewerkubeconfig",
+                  "shoots/adminkubeconfig"
+                ],
+                "verbs": [
+                  "create"
+                ]
+              },
+              {
+                "group": "core.gardener.cloud",
+                "resources": [
+                  "projects",
+                  "cloudprofiles",
+                  "namespacedcloudprofiles",
+                  "seeds",
+                  "secretbindings",
+                  "quotas",
+                  "exposureclasses",
+                  "controllerregistrations"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "security.gardener.cloud",
+                "resources": [
+                  "credentialsbindings",
+                  "workloadidentities"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "events"
+                ],
+                "verbs": [
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "namespaces",
+                  "serviceaccounts"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              }
+            ],
+            "contexts": {
+              "link": [
+                "/apis/core.gardener.cloud/v1beta1/namespaces/*/shoots/*/viewerkubeconfig",
+                "/apis/core.gardener.cloud/v1beta1/namespaces/*/shoots/*/adminkubeconfig"
+              ],
+              "why": "Open a shoot in Thatch as a context of its own: Thatch asks Gardener for a short-lived viewer or admin kubeconfig through your garden context, whenever it needs one, and keeps only that recipe."
+            }
+          }
+        },
+        {
+          "version": "0.1.1",
+          "url": "https://github.com/MalteJ/thatch-plugin-gardener/releases/download/v0.1.1/maltej.gardener-0.1.1.thatch",
+          "sha256": "61d5ddac4ec327dadab4cc46a778f66928195c74ffb519712791be9b4077d21a",
+          "engines": {
+            "thatch": ">=0.4.0"
+          },
+          "permissions": {
+            "kube": [
+              {
+                "group": "core.gardener.cloud",
+                "resources": [
+                  "shoots"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "patch",
+                  "delete"
+                ]
+              },
+              {
+                "group": "core.gardener.cloud",
+                "resources": [
+                  "shoots/viewerkubeconfig",
+                  "shoots/adminkubeconfig"
+                ],
+                "verbs": [
+                  "create"
+                ]
+              },
+              {
+                "group": "core.gardener.cloud",
+                "resources": [
+                  "projects",
+                  "cloudprofiles",
+                  "namespacedcloudprofiles",
+                  "seeds",
+                  "secretbindings",
+                  "quotas",
+                  "exposureclasses",
+                  "controllerregistrations"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "security.gardener.cloud",
+                "resources": [
+                  "credentialsbindings",
+                  "workloadidentities"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "events"
+                ],
+                "verbs": [
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "namespaces",
+                  "serviceaccounts"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              }
+            ],
+            "contexts": {
+              "link": [
+                "/apis/core.gardener.cloud/v1beta1/namespaces/*/shoots/*/viewerkubeconfig",
+                "/apis/core.gardener.cloud/v1beta1/namespaces/*/shoots/*/adminkubeconfig"
+              ],
+              "why": "Open a shoot in Thatch as a context of its own: Thatch asks Gardener for a short-lived viewer or admin kubeconfig through your garden context, whenever it needs one, and keeps only that recipe."
+            }
+          }
+        }
+      ],
+      "suggestion": "This cluster is a Gardener garden. The Gardener plugin knows its projects and shoots — install it?"
+    },
+    {
+      "id": "maltej.ironcore",
+      "name": "IronCore",
+      "publisher": {
+        "id": "maltej",
+        "name": "Malte Janduda",
+        "github": "MalteJ",
+        "keys": []
+      },
+      "description": "IronCore as IronCore means it: machines with their power, disks, interfaces and public IPs; volumes, networks, load balancers, NAT gateways, firewalls, prefixes and buckets; what needs attention; actions to power on, power off, restart, resize, attach, detach, assign a public IP and delete; and flows to create a VM, a network and a bucket.",
+      "repository": "https://github.com/MalteJ/thatch-plugin-ironcore",
+      "license": "Apache-2.0",
+      "activation": {
+        "apiGroups": [
+          "compute.ironcore.dev",
+          "storage.ironcore.dev",
+          "networking.ironcore.dev",
+          "ipam.ironcore.dev",
+          "core.ironcore.dev"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "url": "https://github.com/MalteJ/thatch-plugin-ironcore/releases/download/v0.1.0/maltej.ironcore-0.1.0.thatch",
+          "sha256": "97a2fa15a26cdde2cb61c4b97e01123532126f4788530df4c53298bbadb7129d",
+          "engines": {
+            "thatch": ">=0.4.0"
+          },
+          "permissions": {
+            "kube": [
+              {
+                "group": "compute.ironcore.dev",
+                "resources": [
+                  "machines"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "patch",
+                  "delete"
+                ]
+              },
+              {
+                "group": "compute.ironcore.dev",
+                "resources": [
+                  "machineclasses",
+                  "machinepools"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "storage.ironcore.dev",
+                "resources": [
+                  "volumes"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "patch",
+                  "delete"
+                ]
+              },
+              {
+                "group": "storage.ironcore.dev",
+                "resources": [
+                  "buckets"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "delete"
+                ]
+              },
+              {
+                "group": "storage.ironcore.dev",
+                "resources": [
+                  "volumesnapshots"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "delete"
+                ]
+              },
+              {
+                "group": "storage.ironcore.dev",
+                "resources": [
+                  "volumeclasses",
+                  "volumepools",
+                  "bucketclasses",
+                  "bucketpools"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "networking.ironcore.dev",
+                "resources": [
+                  "networks",
+                  "networkinterfaces",
+                  "virtualips",
+                  "loadbalancers",
+                  "natgateways",
+                  "networkpolicies"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "patch",
+                  "delete"
+                ]
+              },
+              {
+                "group": "networking.ironcore.dev",
+                "resources": [
+                  "loadbalancerroutings"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "ipam.ironcore.dev",
+                "resources": [
+                  "prefixes"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "core.ironcore.dev",
+                "resources": [
+                  "resourcequotas"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "secrets"
+                ],
+                "verbs": [
+                  "get",
+                  "list"
+                ],
+                "metadataOnly": true
+              },
+              {
+                "group": "",
+                "resources": [
+                  "secrets"
+                ],
+                "verbs": [
+                  "create"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "events"
+                ],
+                "verbs": [
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "namespaces"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              }
+            ]
+          },
+          "skills": [
+            {
+              "id": "ironcore",
+              "path": "skills/ironcore"
+            }
+          ]
+        }
+      ],
+      "suggestion": "This cluster serves IronCore. The IronCore plugin knows its machines, volumes and networks — install it?"
+    },
+    {
+      "id": "maltej.istio",
+      "name": "Istio",
+      "publisher": {
+        "id": "maltej",
+        "name": "Malte Janduda",
+        "github": "MalteJ",
+        "keys": []
+      },
+      "description": "Istio as you work with it every day, in a perspective of its own: the mesh at a glance, a validation like istioctl analyze with fixes, what happens to a request to each service, a live traffic graph, each proxy's sync and configuration; and guided flows to add namespaces to the mesh, make mTLS strict, shift traffic to a canary, expose a service, allow access, and try faults that undo themselves.",
+      "repository": "https://github.com/MalteJ/thatch-plugin-istio",
+      "license": "Apache-2.0",
+      "activation": {
+        "apiGroups": [
+          "networking.istio.io",
+          "security.istio.io",
+          "telemetry.istio.io"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "url": "https://github.com/MalteJ/thatch-plugin-istio/releases/download/v0.1.0/maltej.istio-0.1.0.thatch",
+          "sha256": "428aee7de88d23c9d259a027bccd3403d4961a965643ff82214041ce045cb358",
+          "engines": {
+            "thatch": ">=0.4.0"
+          },
+          "permissions": {
+            "kube": [
+              {
+                "group": "networking.istio.io",
+                "resources": [
+                  "virtualservices",
+                  "destinationrules"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "patch",
+                  "delete"
+                ]
+              },
+              {
+                "group": "networking.istio.io",
+                "resources": [
+                  "gateways",
+                  "serviceentries",
+                  "sidecars",
+                  "workloadentries",
+                  "envoyfilters"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "security.istio.io",
+                "resources": [
+                  "peerauthentications",
+                  "authorizationpolicies"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create",
+                  "patch"
+                ]
+              },
+              {
+                "group": "security.istio.io",
+                "resources": [
+                  "requestauthentications"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "telemetry.istio.io",
+                "resources": [
+                  "telemetries"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "gateway.networking.k8s.io",
+                "resources": [
+                  "httproutes"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "create"
+                ]
+              },
+              {
+                "group": "gateway.networking.k8s.io",
+                "resources": [
+                  "gateways",
+                  "gatewayclasses",
+                  "grpcroutes"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "namespaces",
+                  "services"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "patch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "pods",
+                  "serviceaccounts",
+                  "events"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "pods/proxy",
+                  "services/proxy"
+                ],
+                "verbs": [
+                  "get"
+                ]
+              },
+              {
+                "group": "",
+                "resources": [
+                  "configmaps"
+                ],
+                "verbs": [
+                  "get"
+                ]
+              },
+              {
+                "group": "apps",
+                "resources": [
+                  "deployments",
+                  "statefulsets",
+                  "daemonsets"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch",
+                  "patch"
+                ]
+              },
+              {
+                "group": "apps",
+                "resources": [
+                  "replicasets"
+                ],
+                "verbs": [
+                  "get",
+                  "list",
+                  "watch"
+                ]
+              },
+              {
+                "group": "admissionregistration.k8s.io",
+                "resources": [
+                  "mutatingwebhookconfigurations"
+                ],
+                "verbs": [
+                  "get",
+                  "list"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "suggestion": "This cluster runs Istio. The Istio plugin knows its mesh, its proxies and its traffic — install it?"
+    }
+  ]
+}
