@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-08T22:30:43.827Z",
+  "generated": "2026-12-09T00:04:59.123Z",
   "signed": false,
   "plugins": [
     {
@@ -13,7 +13,7 @@
         "keys": []
       },
       "description": "FeOS sandboxes as FeOS means them, in a perspective of their own: an overview per namespace, sandboxes, templates, agents, credentials and nodes; idle times and each sandbox's life on a timeline; guided flows to set up a namespace for sandboxes and to run a sandbox from a template.",
-      "repository": "https://github.com/MalteJ/thatch-plugin-feos",
+      "repository": "https://github.com/thatch2000/thatch-plugin-feos",
       "license": "Apache-2.0",
       "activation": {
         "apiGroups": [
@@ -24,7 +24,7 @@
       "versions": [
         {
           "version": "0.2.0",
-          "url": "https://github.com/MalteJ/thatch-plugin-feos/releases/download/v0.2.0/maltej.feos-0.2.0.thatch",
+          "url": "https://github.com/thatch2000/thatch-plugin-feos/releases/download/v0.2.0/maltej.feos-0.2.0.thatch",
           "sha256": "3ce4c3baed7825189e8f1b9a1f7e509b56ed042a3fca9bb07bfb17d77db6c250",
           "engines": {
             "thatch": ">=0.1.2"
@@ -120,7 +120,7 @@
         },
         {
           "version": "0.3.0",
-          "url": "https://github.com/MalteJ/thatch-plugin-feos/releases/download/v0.3.0/maltej.feos-0.3.0.thatch",
+          "url": "https://github.com/thatch2000/thatch-plugin-feos/releases/download/v0.3.0/maltej.feos-0.3.0.thatch",
           "sha256": "88823b2f756729cc48a51c58d877806a8ae6dc68b1345311fc7bc714028c4b31",
           "engines": {
             "thatch": ">=0.3.0"
@@ -232,7 +232,7 @@
         },
         {
           "version": "0.3.1",
-          "url": "https://github.com/MalteJ/thatch-plugin-feos/releases/download/v0.3.1/maltej.feos-0.3.1.thatch",
+          "url": "https://github.com/thatch2000/thatch-plugin-feos/releases/download/v0.3.1/maltej.feos-0.3.1.thatch",
           "sha256": "cca99c312bdbab501110815fa84524894708024efcf3e830071f8eccc4b83d46",
           "engines": {
             "thatch": ">=0.3.0"
@@ -361,7 +361,7 @@
         "keys": []
       },
       "description": "Gardener as Gardener means it: projects and their shoots by state, with what needs attention; a shoot's health, last operation, workers, maintenance, hibernation, extensions and networking; open a shoot in Thatch as a viewer or admin; guided actions to hibernate, wake up, reconcile, retry, rotate credentials, change the maintenance window, update Kubernetes and delete; flows to create and to upgrade a cluster.",
-      "repository": "https://github.com/MalteJ/thatch-plugin-gardener",
+      "repository": "https://github.com/thatch2000/thatch-plugin-gardener",
       "license": "Apache-2.0",
       "activation": {
         "apiGroups": [
@@ -372,7 +372,7 @@
       "versions": [
         {
           "version": "0.1.0",
-          "url": "https://github.com/MalteJ/thatch-plugin-gardener/releases/download/v0.1.0/maltej.gardener-0.1.0.thatch",
+          "url": "https://github.com/thatch2000/thatch-plugin-gardener/releases/download/v0.1.0/maltej.gardener-0.1.0.thatch",
           "sha256": "c1e121febdff8e29c172cb108cc30955b1b40fb62e1e23d2dc99ec3e871a69c4",
           "engines": {
             "thatch": ">=0.4.0"
@@ -467,7 +467,7 @@
         },
         {
           "version": "0.1.1",
-          "url": "https://github.com/MalteJ/thatch-plugin-gardener/releases/download/v0.1.1/maltej.gardener-0.1.1.thatch",
+          "url": "https://github.com/thatch2000/thatch-plugin-gardener/releases/download/v0.1.1/maltej.gardener-0.1.1.thatch",
           "sha256": "61d5ddac4ec327dadab4cc46a778f66928195c74ffb519712791be9b4077d21a",
           "engines": {
             "thatch": ">=0.4.0"
@@ -573,7 +573,7 @@
         "keys": []
       },
       "description": "IronCore as IronCore means it: machines with their power, disks, interfaces and public IPs; volumes, networks, load balancers, NAT gateways, firewalls, prefixes and buckets; what needs attention; actions to power on, power off, restart, resize, attach, detach, assign a public IP and delete; and flows to create a VM, a network and a bucket.",
-      "repository": "https://github.com/MalteJ/thatch-plugin-ironcore",
+      "repository": "https://github.com/thatch2000/thatch-plugin-ironcore",
       "license": "Apache-2.0",
       "activation": {
         "apiGroups": [
@@ -587,7 +587,7 @@
       "versions": [
         {
           "version": "0.1.0",
-          "url": "https://github.com/MalteJ/thatch-plugin-ironcore/releases/download/v0.1.0/maltej.ironcore-0.1.0.thatch",
+          "url": "https://github.com/thatch2000/thatch-plugin-ironcore/releases/download/v0.1.0/maltej.ironcore-0.1.0.thatch",
           "sha256": "97a2fa15a26cdde2cb61c4b97e01123532126f4788530df4c53298bbadb7129d",
           "engines": {
             "thatch": ">=0.4.0"
@@ -788,7 +788,7 @@
         "keys": []
       },
       "description": "Istio as you work with it every day, in a perspective of its own: the mesh at a glance, a validation like istioctl analyze with fixes, what happens to a request to each service, a live traffic graph, each proxy's sync and configuration; and guided flows to add namespaces to the mesh, make mTLS strict, shift traffic to a canary, expose a service, allow access, and try faults that undo themselves.",
-      "repository": "https://github.com/MalteJ/thatch-plugin-istio",
+      "repository": "https://github.com/thatch2000/thatch-plugin-istio",
       "license": "Apache-2.0",
       "activation": {
         "apiGroups": [
@@ -800,7 +800,7 @@
       "versions": [
         {
           "version": "0.1.0",
-          "url": "https://github.com/MalteJ/thatch-plugin-istio/releases/download/v0.1.0/maltej.istio-0.1.0.thatch",
+          "url": "https://github.com/thatch2000/thatch-plugin-istio/releases/download/v0.1.0/maltej.istio-0.1.0.thatch",
           "sha256": "428aee7de88d23c9d259a027bccd3403d4961a965643ff82214041ce045cb358",
           "engines": {
             "thatch": ">=0.4.0"
